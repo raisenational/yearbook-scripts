@@ -1,18 +1,21 @@
 name: test
 
-on: push
+on:
+  push:
+    branches: [master]
+  pull_request:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
       - name: Checkout ${{ github.sha }}
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       - name: Install ImageMagick
-        run: sudo apt install imagemagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
 
       - name: Download example images
         run: |
